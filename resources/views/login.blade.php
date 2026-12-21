@@ -10,6 +10,7 @@
         @error('login') <p class="error">{{ $message }}</p> @enderror
         <label for="password">Пароль</label>
         <input type="password" id="password" name="password" autocomplete="current-password" required>
+        <button class="exit" type="button" id="toggle">Показать пароль</button>
         @error('password') <p class="error">{{ $message }}</p> @enderror
         <button class="btn">Войти</button>
     </form>

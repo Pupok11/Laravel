@@ -10,8 +10,11 @@
             <a class="btn" href="{{ route('register') }}">Регистрация</a>
         @endguest
         @auth
-            <a href="{{ route('profile') }}">Кабинет</a>
+            <a href="{{ route('profile') }}">Мои заявки</a>
             <a href="{{ route('booking') }}">Создать заявку</a>
+            @if (auth()->user()->role === 'admin')
+                <a href="{{ route('admin') }}">Все заявки</a>
+            @endif
             <form action="{{ route('logout') }}" method="post">
                 @csrf
                 <button class="exit">Выйти</button>

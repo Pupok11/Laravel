@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Booking;
 use App\Models\Room;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -25,20 +26,40 @@ class PortalTest extends TestCase
         $this->assertGuest();
     }
 
-    public function test_booking(): void
+    public function test_booking_and_review(): void
     {
         $this->seed();
-        $user = User::factory()->create();
-        $this->get('/booking')->assertRedirect('/login');
-        $this->actingAs($user)->get('/booking')->assertOk()->assertSee('Аудитория');
-        $this->post('/booking', [])->assertSessionHasErrors(['room_id', 'conference_date', 'payment_method']);
-        $this->post('/booking', [
-            'room_id' => Room::first()->id,
-            'conference_date' => today()->toDateString(),
-            'payment_method' => 'cash',
-        ])->assertRedirect('/profile');
-        $this->get('/profile')->assertOk()->assertSee('Заявка успешно отправлена!');
-        $this->assertDatabaseHas('bookings', ['user_id' => $user->id, 'status' => 'Новая']);
-        $this->get('/admin')->assertNotFound();
+        $owner = User::factory()->create();
+        $other = User::factory()->create();
+        $this->actingAs($owner)->get('/booking')->assertOk()->assertSee('Аудитория');
+        $this->post('/booking', ['conference_date' => '2000-01-01'])->assertSessionHasErrors(['room_id', 'conference_date', 'payment_method']);
+        foreach (['cash', 'sbp'] as $method) {
+            $this->post('/booking', ['room_id' => Room::first()->id, 'conference_date' => today()->toDateString(), 'payment_method' => $method, 'user_id' => $other->id, 'status' => 'Завершено'])->assertRedirect('/profile');
+        }
+        $this->assertCount(2, $owner->bookings);
+        $booking = Booking::first();
+        $this->assertSame('Новая', $booking->status);
+        $url = '/bookings/'.$booking->id.'/review';
+        $review = ['content' => 'Отличный зал'];
+        $this->get('/profile')->assertOk()->assertSee('Аудитория');
+        $this->post($url, $review)->assertSessionHasErrors('review');
+        $this->actingAs($other)->get('/profile')->assertOk()->assertDontSee('Аудитория');
+        $this->get('/admin')->assertForbidden();
+        $path = '/admin/'.$booking->id;
+        $this->patch($path, ['status' => 'Завершено'])->assertForbidden();
+        $this->post('/logout');
+        $this->get('/admin/login')->assertOk();
+        $this->post('/login', ['login' => 'Conf2027', 'password' => 'Demo77'])->assertRedirect('/admin');
+        $this->get('/admin?search='.urlencode($owner->login))->assertOk()->assertSee($owner->login);
+        $this->patch($path, ['status' => 'bad'])->assertSessionHasErrors('status');
+        foreach (['Мероприятие назначено', 'Завершено'] as $status) {
+            $this->patch($path, ['status' => $status])->assertRedirect();
+            $this->assertSame($status, $booking->refresh()->status);
+        }
+        $this->actingAs($other)->post($url, $review)->assertForbidden();
+        $this->actingAs($owner)->get('/profile')->assertOk();
+        $this->post($url, $review)->assertRedirect('/profile');
+        $this->post($url, $review)->assertSessionHasErrors('review');
+        $this->get('/profile')->assertSee('Отличный зал');
     }
 }

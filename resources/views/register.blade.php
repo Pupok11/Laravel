@@ -27,6 +27,7 @@
         minlength="8"
         required
         >
+        <button class="exit" type="button" id="toggle">Показать пароль</button>
         @error('password')
             <p class="error"> {{ $message }}</p>
         @enderror
