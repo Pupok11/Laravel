@@ -11,3 +11,11 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
 });
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth');
+
+use App\Http\Controllers\ApplicationController;
+
+Route::middleware(['auth', EnsureRole::class.':client'])->group(function () {
+    Route::get('/applications', [ApplicationController::class, 'index']);
+    Route::get('/applications/create', [ApplicationController::class, 'create']);
+    Route::post('/applications', [ApplicationController::class, 'store']);
+});
