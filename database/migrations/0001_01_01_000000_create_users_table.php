@@ -13,10 +13,10 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('login',30)->unique();
+            $table->string('login', 30)->unique();
             $table->string('full_name');
-            $table->string('phone',20)->nullable();
-            $table->enum('role',['client','master','admin'])->default('client');
+            $table->string('phone', 20)->nullable();
+            $table->enum('role', ['client', 'master', 'admin'])->default('client');
             $table->boolean('is_active')->default(true);
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
