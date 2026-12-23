@@ -19,7 +19,7 @@
 <p>{{ $job->branch->name }} · {{ $job->branch->address }} · {{ $job->branch->phone }}</p>
 <p>Мастер — {{ $job->master?->full_name ?? 'не назначен' }}</p>
 @if($job->comment)<p>{{ $job->comment }}</p>@endif
-@if(isset())
+@if(isset($masters))
 @include('assign')
 @endif
 @if(auth()->user()->role!=='client')

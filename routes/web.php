@@ -1,8 +1,12 @@
 <?php
 
+use App\Http\Controllers\AdminPanelController;
+use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\MasterController;
+use App\Http\Controllers\MasterPanelController;
+use App\Http\Controllers\ReviewController;
 use App\Http\Middleware\EnsureRole;
 use Illuminate\Support\Facades\Route;
 
@@ -15,25 +19,19 @@ Route::middleware('guest')->group(function () {
 });
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth');
 
-use App\Http\Controllers\ApplicationController;
-
 Route::middleware(['auth', EnsureRole::class.':client'])->group(function () {
     Route::get('/applications', [ApplicationController::class, 'index']);
     Route::get('/applications/create', [ApplicationController::class, 'create']);
     Route::post('/applications', [ApplicationController::class, 'store']);
 });
 
-use App\Http\Controllers\ReviewController;
-
 Route::post('/applications/{application}/review', [ReviewController::class, 'store'])->middleware(['auth', EnsureRole::class.':client']);
-use App\Http\Controllers\MasterPanelController;
 
 Route::prefix('master')->middleware(['auth', EnsureRole::class.':master'])->group(function () {
     Route::get('/applications', [MasterPanelController::class, 'index']);
     Route::patch('/applications/{application}/start', [MasterPanelController::class, 'start']);
     Route::patch('/applications/{application}/complete', [MasterPanelController::class, 'complete']);
 });
-use App\Http\Controllers\AdminPanelController;
 
 Route::prefix('admin')->middleware(['auth', EnsureRole::class.':admin'])->group(function () {
     Route::get('/applications', [AdminPanelController::class, 'index']);
