@@ -16,6 +16,22 @@
 <p>{{ $job->branch->name }} · {{ $job->branch->address }} · {{ $job->branch->phone }}</p>
 <p>Мастер — {{ $job->master?->full_name ?? 'не назначен' }}</p>
 @if($job->comment)<p>{{ $job->comment }}</p>@endif
+@if($job->review)
+<p class="mt-4"><b>{{ $job->review->rating }} из 5</b> · {{ $job->review->text }}</p>
+@endif
+@can('review',$job)
+<details class="mt-4">
+<summary class="cursor-pointer font-bold">Оставить отзыв</summary>
+<form method="post" action="/applications/{{ $job->id }}/review">
+@csrf
+<label>Оценка<select name="rating">
+@foreach([5,4,3,2,1] as $score)<option>{{ $score }}</option>@endforeach
+</select></label>
+<label>Отзыв<textarea name="text" minlength="10" required>{{ old('text') }}</textarea></label>
+<button>Отправить отзыв</button>
+</form>
+</details>
+@endcan
 </article>
 @empty
 <p>Заявок пока нет.</p>

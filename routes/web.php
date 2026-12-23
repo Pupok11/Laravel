@@ -19,3 +19,7 @@ Route::middleware(['auth', EnsureRole::class.':client'])->group(function () {
     Route::get('/applications/create', [ApplicationController::class, 'create']);
     Route::post('/applications', [ApplicationController::class, 'store']);
 });
+
+use App\Http\Controllers\ReviewController;
+
+Route::post('/applications/{application}/review', [ReviewController::class, 'store'])->middleware(['auth', EnsureRole::class.':client']);
