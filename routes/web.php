@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\MasterController;
 use App\Http\Middleware\EnsureRole;
 use Illuminate\Support\Facades\Route;
 
@@ -37,4 +38,9 @@ Route::prefix('admin')->middleware(['auth', EnsureRole::class.':admin'])->group(
     Route::get('/applications', [AdminPanelController::class, 'index']);
     Route::patch('/applications/{application}/assign', [AdminPanelController::class, 'assign']);
     Route::patch('/applications/{application}/status', [AdminPanelController::class, 'status']);
+    Route::get('/masters', [MasterController::class, 'index']);
+    Route::get('/masters/create', [MasterController::class, 'create']);
+    Route::post('/masters', [MasterController::class, 'store']);
+    Route::patch('/masters/{master}/toggle', [MasterController::class, 'toggle']);
+    Route::patch('/masters/{master}/services', [MasterController::class, 'sync']);
 });
