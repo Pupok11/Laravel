@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\MasterController;
 use App\Http\Middleware\EnsureRole;
 use Illuminate\Support\Facades\Route;
@@ -43,4 +44,7 @@ Route::prefix('admin')->middleware(['auth', EnsureRole::class.':admin'])->group(
     Route::post('/masters', [MasterController::class, 'store']);
     Route::patch('/masters/{master}/toggle', [MasterController::class, 'toggle']);
     Route::patch('/masters/{master}/services', [MasterController::class, 'sync']);
+    Route::get('/catalog', [CatalogController::class, 'index']);
+    Route::post('/catalog/{type}/{id?}', [CatalogController::class, 'save']);
+    Route::delete('/catalog/{type}/{id}', [CatalogController::class, 'delete']);
 });
