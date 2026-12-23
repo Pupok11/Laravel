@@ -31,3 +31,10 @@ Route::prefix('master')->middleware(['auth', EnsureRole::class.':master'])->grou
     Route::patch('/applications/{application}/start', [MasterPanelController::class, 'start']);
     Route::patch('/applications/{application}/complete', [MasterPanelController::class, 'complete']);
 });
+use App\Http\Controllers\AdminPanelController;
+
+Route::prefix('admin')->middleware(['auth', EnsureRole::class.':admin'])->group(function () {
+    Route::get('/applications', [AdminPanelController::class, 'index']);
+    Route::patch('/applications/{application}/assign', [AdminPanelController::class, 'assign']);
+    Route::patch('/applications/{application}/status', [AdminPanelController::class, 'status']);
+});
