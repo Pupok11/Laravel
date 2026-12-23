@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Middleware\EnsureRole;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect(auth()->user()?->home() ?? '/login'))->name('home');
@@ -23,3 +24,10 @@ Route::middleware(['auth', EnsureRole::class.':client'])->group(function () {
 use App\Http\Controllers\ReviewController;
 
 Route::post('/applications/{application}/review', [ReviewController::class, 'store'])->middleware(['auth', EnsureRole::class.':client']);
+use App\Http\Controllers\MasterPanelController;
+
+Route::prefix('master')->middleware(['auth', EnsureRole::class.':master'])->group(function () {
+    Route::get('/applications', [MasterPanelController::class, 'index']);
+    Route::patch('/applications/{application}/start', [MasterPanelController::class, 'start']);
+    Route::patch('/applications/{application}/complete', [MasterPanelController::class, 'complete']);
+});

@@ -2,6 +2,9 @@
 @section('title',auth()->user()->role==='admin'?'Все заявки':'Мои заявки')
 @section('content')
 <div class="stack">
+@if(auth()->user()->role!=='client')
+@include('filter')
+@endif
 @if(auth()->user()->role==='client')
 <div><a class="button inline-block" href="/applications/create">Новая заявка</a></div>
 @endif
@@ -16,6 +19,17 @@
 <p>{{ $job->branch->name }} · {{ $job->branch->address }} · {{ $job->branch->phone }}</p>
 <p>Мастер — {{ $job->master?->full_name ?? 'не назначен' }}</p>
 @if($job->comment)<p>{{ $job->comment }}</p>@endif
+@if(auth()->user()->role!=='client')
+<p>Клиент — {{ $job->user->full_name }} · {{ $job->user->phone }}</p>
+@endif
+@if(auth()->user()->role==='master' && in_array($job->status->value,['Assigned','InProgress']))
+@php($start=$job->status->value==='Assigned')
+<form class="mt-4" method="post" action="/master/applications/{{ $job->id }}/{{ $start?'start':'complete' }}">
+@csrf
+@method('PATCH')
+<button>{{ $start?'Взять в работу':'Завершить' }}</button>
+</form>
+@endif
 @if($job->review)
 <p class="mt-4"><b>{{ $job->review->rating }} из 5</b> · {{ $job->review->text }}</p>
 @endif
