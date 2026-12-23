@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новая заявка — АвтоМастер.РФ</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><nav>
+<a href="login.html" class="brand">АвтоМастер.РФ</a>
+<span>client1</span>
+<form method="post" onsubmit="return false"><button class="secondary">Выйти</button></form>
+</nav></header>
+<main>
+<h1>Новая заявка</h1>
+<form method="post" class="max-w-2xl" onsubmit="return false">
+<label>Филиал
+<select name="branch_id" required="">
+<option value="1">Северный · Дмитровское ш., 32</option>
+<option value="2">Центральный · ул. Садовая, 15</option>
+<option value="3">Южный · Варшавское ш., 90</option>
+</select></label>
+<label>Услуга
+<select name="service_id" required="">
+<option value="1">Замена масла · 3500 ₽ · 40 мин</option>
+<option value="2">Диагностика двигателя · 2400 ₽ · 60 мин</option>
+<option value="3">Шиномонтаж · 2800 ₽ · 50 мин</option>
+<option value="4">Замена колодок · 4100 ₽ · 90 мин</option>
+<option value="5">Сход-развал · 3000 ₽ · 60 мин</option>
+</select></label>
+<div class="gridform">
+<label>Марка<input name="mark" value="" required=""></label>
+<label>Модель<input name="model" value="" required=""></label>
+<label>Дата и время<input name="starts_at" type="datetime-local" value="" required=""></label>
+<label>Оплата<select name="payment_method">
+<option value="cash">Наличные</option>
+<option value="sbp">СБП</option>
+</select></label>
+</div>
+<button>Записаться</button>
+<a href="applications.html">К моим заявкам</a>
+</form>
+</main>
+
+
+</body></html>

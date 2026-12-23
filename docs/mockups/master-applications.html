@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мои заявки — АвтоМастер.РФ</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><nav>
+<a href="login.html" class="brand">АвтоМастер.РФ</a>
+<span>Master2</span>
+<form method="post" onsubmit="return false"><button class="secondary">Выйти</button></form>
+</nav></header>
+<main>
+<h1>Мои заявки</h1>
+<div class="stack">
+<form class="gridform" onsubmit="return false">
+<label>Статус<select name="status">
+<option value="">Все статусы</option>
+<option value="New">Новая</option>
+<option value="Assigned">Назначен мастер</option>
+<option value="InProgress">В работе</option>
+<option value="Completed">Завершено</option>
+</select></label>
+<button class="secondary">Применить фильтры</button>
+<a href="master-applications.html">Сбросить</a>
+</form>
+<article>
+<div class="row justify-between">
+<small>№ 2 · 25.12.2026 11:30</small>
+<b class="bg-amber-200 px-3 py-1">Назначен мастер</b>
+</div>
+<h2>Диагностика двигателя · 2400 ₽</h2>
+<p>Lada Vesta · Наличные</p>
+<p>Центральный · ул. Садовая, 15 · 8(495)555-12-34</p>
+<p>Мастер — Михаил Белов</p>
+<p>Клиент — Анна Миронова · 8(999)123-45-67</p>
+<form class="mt-4" method="post" onsubmit="return false">
+<input type="hidden" name="_method" value="PATCH"><button>Взять в работу</button>
+</form>
+</article>
+</div>
+</main>
+
+
+</body></html>

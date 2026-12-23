@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Добавить мастера — АвтоМастер.РФ</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><nav>
+<a href="login.html" class="brand">АвтоМастер.РФ</a>
+<a href="admin-applications.html">Заявки</a>
+<a href="admin-masters.html">Мастера</a>
+<a href="admin-catalog.html">Справочники</a>
+<span>AutoAdmin</span>
+<form method="post" onsubmit="return false"><button class="secondary">Выйти</button></form>
+</nav></header>
+<main>
+<h1>Добавить мастера</h1>
+<form method="post" class="max-w-xl" onsubmit="return false">
+<label>Логин
+<input name="login" type="text" placeholder="" value="" required="">
+</label>
+<label>ФИО
+<input name="full_name" type="text" placeholder="" value="" required="">
+</label>
+<label>Телефон
+<input name="phone" type="text" placeholder="8(999)123-45-67" value="" required="">
+</label>
+<label>Электронная почта
+<input name="email" type="email" placeholder="" value="" required="">
+</label>
+<label>Пароль
+<input name="password" type="password" placeholder="" value="" required="">
+</label>
+<label>Повторите пароль
+<input name="password_confirmation" type="password" placeholder="" value="" required="">
+</label>
+<fieldset>
+<legend>Специализации</legend>
+<label class="row"><input type="checkbox" name="services[]" value="1">Замена масла</label>
+<label class="row"><input type="checkbox" name="services[]" value="2">Диагностика двигателя</label>
+<label class="row"><input type="checkbox" name="services[]" value="3">Шиномонтаж</label>
+<label class="row"><input type="checkbox" name="services[]" value="4">Замена колодок</label>
+<label class="row"><input type="checkbox" name="services[]" value="5">Сход-развал</label>
+</fieldset>
+<button>Добавить мастера</button>
+</form>
+</main>
+
+
+</body></html>

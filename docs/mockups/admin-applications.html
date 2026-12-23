@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Все заявки — АвтоМастер.РФ</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><nav>
+<a href="login.html" class="brand">АвтоМастер.РФ</a>
+<a href="admin-applications.html">Заявки</a>
+<a href="admin-masters.html">Мастера</a>
+<a href="admin-catalog.html">Справочники</a>
+<span>AutoAdmin</span>
+<form method="post" onsubmit="return false"><button class="secondary">Выйти</button></form>
+</nav></header>
+<main>
+<h1>Все заявки</h1>
+<div class="stack">
+<form class="gridform" onsubmit="return false">
+<label>С даты<input name="from" type="date" value=""></label>
+<label>По дату<input name="to" type="date" value=""></label>
+<label>Услуга<select name="service_id">
+<option value="">Все</option>
+<option value="1">Замена масла</option>
+<option value="2">Диагностика двигателя</option>
+<option value="3">Шиномонтаж</option>
+<option value="4">Замена колодок</option>
+<option value="5">Сход-развал</option>
+</select></label>
+<label>Мастер<select name="master_id">
+<option value="">Все</option>
+<option value="2">Антон Орлов</option>
+<option value="3">Михаил Белов</option>
+<option value="4">Олег Громов</option>
+<option value="5">Денис Котов</option>
+</select></label>
+<label>Клиент<select name="user_id">
+<option value="">Все</option>
+<option value="6">Илья Волков</option>
+<option value="7">Анна Миронова</option>
+<option value="8">Пётр Смирнов</option>
+</select></label>
+<label>Статус<select name="status">
+<option value="">Все статусы</option>
+<option value="New">Новая</option>
+<option value="Assigned">Назначен мастер</option>
+<option value="InProgress">В работе</option>
+<option value="Completed">Завершено</option>
+</select></label>
+<button class="secondary">Применить фильтры</button>
+<a href="admin-applications.html">Сбросить</a>
+</form>
+<article>
+<div class="row justify-between">
+<small>№ 4 · 23.12.2026 13:30</small>
+<b class="bg-amber-200 px-3 py-1">Завершено</b>
+</div>
+<h2>Замена колодок · 4100 ₽</h2>
+<p>Lada Vesta · Наличные</p>
+<p>Северный · Дмитровское ш., 32 · 8(495)555-12-34</p>
+<p>Мастер — Денис Котов</p>
+<p>Клиент — Илья Волков · 8(999)123-45-67</p>
+</article>
+<article>
+<div class="row justify-between">
+<small>№ 3 · 24.12.2026 12:30</small>
+<b class="bg-amber-200 px-3 py-1">В работе</b>
+</div>
+<h2>Шиномонтаж · 2800 ₽</h2>
+<p>Lada Vesta · Наличные</p>
+<p>Южный · Варшавское ш., 90 · 8(495)555-12-34</p>
+<p>Мастер — Олег Громов</p>
+<form class="gridform mt-4" method="post" onsubmit="return false">
+<input type="hidden" name="_method" value="PATCH"><label>Действие<select name="status">
+<option value="Completed">Завершить</option>
+</select></label>
+<label>Комментарий<input name="comment"></label>
+<button>Сохранить</button>
+</form>
+<p>Клиент — Пётр Смирнов · 8(999)123-45-67</p>
+</article>
+<article>
+<div class="row justify-between">
+<small>№ 2 · 25.12.2026 11:30</small>
+<b class="bg-amber-200 px-3 py-1">Назначен мастер</b>
+</div>
+<h2>Диагностика двигателя · 2400 ₽</h2>
+<p>Lada Vesta · Наличные</p>
+<p>Центральный · ул. Садовая, 15 · 8(495)555-12-34</p>
+<p>Мастер — Михаил Белов</p>
+<form class="gridform mt-4" method="post" onsubmit="return false">
+<input type="hidden" name="_method" value="PATCH"><label>Действие<select name="status">
+<option value="InProgress">Взять в работу</option>
+<option value="New">Снять мастера</option>
+<option value="Completed">Закрыть с комментарием</option>
+</select></label>
+<label>Комментарий<input name="comment"></label>
+<button>Сохранить</button>
+</form>
+<p>Клиент — Анна Миронова · 8(999)123-45-67</p>
+</article>
+<article>
+<div class="row justify-between">
+<small>№ 1 · 26.12.2026 10:30</small>
+<b class="bg-amber-200 px-3 py-1">Новая</b>
+</div>
+<h2>Замена масла · 3500 ₽</h2>
+<p>Lada Vesta · Наличные</p>
+<p>Северный · Дмитровское ш., 32 · 8(495)555-12-34</p>
+<p>Мастер — не назначен</p>
+<form class="gridform mt-4" method="post" onsubmit="return false">
+<input type="hidden" name="_method" value="PATCH"><label>Исполнитель<select name="master_id" required="">
+<option value="">Выберите мастера</option>
+<option value="2">Антон Орлов</option>
+<option value="3">Михаил Белов</option>
+<option value="4">Олег Громов</option>
+<option value="5">Денис Котов</option>
+</select></label>
+<button>Назначить мастера</button>
+</form>
+<p>Клиент — Илья Волков · 8(999)123-45-67</p>
+</article>
+</div>
+</main>
+
+
+</body></html>
